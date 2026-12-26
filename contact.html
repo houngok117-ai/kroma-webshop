@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — KROMA</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+
+    <!-- Google Font: Kantumruy Pro (Supports both English & Khmer) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+        :root {
+            --accent: #c85a32;
+            --accent-hover: #a84623;
+            --accent-soft: #fdf6f3;
+            --ink: #222222;
+            --muted: #666666;
+            --border: #e6e3df;
+            --bg: #faf9f7;
+            --surface: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Kantumruy Pro', sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+        }
+
+        /* Sticky Navigation */
+        .menu {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 8px 30px;
+            display: flex;
+            align-items: center;
+            height: 56px;
+        }
+        .logo-link {
+            display: inline-flex;
+            align-items: center;
+            margin-left: 100px;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        .logo-link:hover {
+            opacity: 0.85;
+            transform: scale(1.02);
+        }
+        .logo-left {
+            height: 34px;
+            width: auto;
+            display: block;
+        }
+        .nav-links {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        .menu a {
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+        .menu a:hover,
+        .menu a.active-link {
+            color: var(--accent);
+        }
+
+        /* Shop Dropdown Menu */
+        .nav-dropdown {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            height: 56px;
+        }
+        .dropdown-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .dropdown-trigger i {
+            font-size: 9px;
+            transition: transform 0.2s;
+        }
+        .nav-dropdown:hover .dropdown-trigger i,
+        .nav-dropdown.open .dropdown-trigger i {
+            transform: rotate(180deg);
+            color: var(--accent);
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 56px;
+            left: 50%;
+            transform: translateX(-50%);
+            min-width: 195px;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-top: 2px solid var(--accent);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+            padding: 6px 0;
+            z-index: 1100;
+        }
+        .nav-dropdown:hover .dropdown-menu,
+        .nav-dropdown.open .dropdown-menu {
+            display: block;
+            animation: fade 0.18s ease;
+        }
+        @keyframes fade {
+            from { opacity: 0.5; }
+            to { opacity: 1; }
+        }
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 16px;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--ink);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            transition: background-color 0.15s, color 0.15s;
+        }
+        .dropdown-menu a:hover {
+            background-color: var(--accent-soft);
+            color: var(--accent);
+        }
+        .dropdown-divider {
+            height: 1px;
+            background-color: var(--border);
+            margin: 4px 0;
+        }
+
+        .nav-icons {
+            margin-left: auto;
+            margin-right: 100px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .nav-icons a {
+            font-size: 14px;
+            color: var(--ink);
+            transition: color 0.2s;
+            position: relative;
+        }
+        .nav-icons a:hover {
+            color: var(--accent);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background-color: var(--accent);
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: 600;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-left: 1px solid var(--border);
+            padding-left: 14px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .lang-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            color: #888888;
+            transition: color 0.2s;
+        }
+        .lang-btn.active {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .lang-btn:hover {
+            color: var(--accent);
+        }
+
+        /* Responsive Navbar */
+        @media (max-width: 900px) {
+            .logo-link { margin-left: 0; }
+            .nav-icons { margin-right: 0; }
+            .nav-links { position: static; transform: none; margin: 0 auto; gap: 14px; }
+        }
+
+        /* Contact Hero */
+        .contact-hero {
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 52px 30px;
+            text-align: center;
+        }
+        .contact-hero-inner {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .contact-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            background-color: var(--accent-soft);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+        .contact-hero h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 12px;
+        }
+        .contact-hero p {
+            font-size: 14px;
+            line-height: 1.75;
+            color: var(--muted);
+        }
+
+        /* Main Contact Container */
+        .contact-container {
+            max-width: 1220px;
+            margin: 40px auto 56px;
+            padding: 0 30px;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent-soft);
+            padding-bottom: 10px;
+            margin-bottom: 22px;
+        }
+        .section-header h2 {
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--ink);
+            border-left: 3px solid var(--accent);
+            padding-left: 10px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        @media (max-width: 860px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Company Info Card */
+        .info-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            padding: 26px;
+        }
+        .info-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: var(--ink);
+        }
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding-bottom: 16px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .info-item:last-of-type {
+            border-bottom: none;
+            margin-bottom: 8px;
+            padding-bottom: 0;
+        }
+        .info-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: var(--accent-soft);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+        .info-text h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 3px;
+        }
+        .info-text p {
+            font-size: 12.5px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        .info-text a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+        .info-text a:hover {
+            color: var(--accent);
+        }
+
+        /* Contact Form Card */
+        .form-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            padding: 26px;
+        }
+        .form-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: var(--ink);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        @media (max-width: 560px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            background-color: var(--bg);
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 13px;
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+            background-color: var(--surface);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 115px;
+        }
+        .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 22px;
+            background-color: var(--accent);
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background-color 0.2s;
+        }
+        .submit-btn:hover {
+            background-color: var(--accent-hover);
+        }
+        .form-success {
+            display: none;
+            margin-top: 14px;
+            padding: 10px 14px;
+            background-color: var(--accent-soft);
+            border-left: 3px solid var(--accent);
+            font-size: 12.5px;
+            color: var(--ink);
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--surface);
+            border-top: 2px solid var(--accent-soft);
+            padding: 44px 30px 24px;
+            color: var(--muted);
+        }
+        .footer-inner {
+            max-width: 1220px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 32px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+        }
+        @media (max-width: 900px) {
+            .footer-inner { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 560px) {
+            .footer-inner { grid-template-columns: 1fr; }
+        }
+        .footer-brand img {
+            height: 32px;
+            width: auto;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .footer-brand p {
+            font-size: 12px;
+            line-height: 1.65;
+            color: var(--muted);
+            max-width: 280px;
+        }
+        .footer-col h4 {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--ink);
+            border-left: 2.5px solid var(--accent);
+            padding-left: 8px;
+            margin-bottom: 14px;
+        }
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .footer-links a {
+            text-decoration: none;
+            font-size: 12px;
+            color: var(--muted);
+            transition: color 0.2s;
+        }
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        .footer-contact p {
+            font-size: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer-contact i {
+            color: var(--accent);
+            width: 14px;
+        }
+        .social-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .social-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--accent-soft);
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 13px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .social-btn:hover {
+            background-color: var(--accent);
+            color: #ffffff;
+        }
+        .footer-bottom {
+            max-width: 1220px;
+            margin: 18px auto 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 11px;
+            color: #888888;
+        }
+        .back-top {
+            text-decoration: none;
+            color: var(--accent);
+            font-weight: 500;
+        }
+        .back-top:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <nav class="menu">
+        <a href="index.html" class="logo-link" aria-label="KROMA Home">
+            <img src="logo.png" class="logo-left" alt="KROMA Logo">
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html" data-en="Home" data-km="ទំព័រដើម">Home</a>
+
+            <div class="nav-dropdown" id="shopDropdown">
+                <a href="index.html#shop" class="dropdown-trigger" onclick="toggleShopMenu(event)">
+                    <span data-en="Shop" data-km="ហាងទំនិញ">Shop</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="index.html#tshirt-section" onclick="closeShopMenu()" data-en="T-Shirts" data-km="អាវយឺត">T-Shirts</a>
+                    <a href="index.html#hoodie-section" onclick="closeShopMenu()" data-en="Hoodies" data-km="អាវហ៊ូឌី">Hoodies</a>
+                    <a href="index.html#jacket-section" onclick="closeShopMenu()" data-en="Jackets" data-km="អាវក្រៅ">Jackets</a>
+                    <a href="index.html#pants-section" onclick="closeShopMenu()" data-en="Pants & Shorts" data-km="ខោជើងវែង និងខោខ្លី">Pants & Shorts</a>
+                    <a href="index.html#accessories-section" onclick="closeShopMenu()" data-en="Accessories & Shoes" data-km="គ្រឿងបន្ថែម និងស្បែកជើង">Accessories & Shoes</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="index.html#shop" onclick="closeShopMenu()" data-en="All Products" data-km="ទំនិញទាំងអស់">All Products</a>
+                </div>
+            </div>
+
+            <a href="about.html" data-en="About" data-km="អំពីយើង">About</a>
+            <a href="contact.html" class="active-link" data-en="Contact" data-km="ទំនាក់ទំនង">Contact</a>
+        </div>
+
+        <div class="nav-icons">
+            <a href="index.html#shop" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></a>
+            <a href="index.html#shop" aria-label="Shop Bag">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+            <a href="contact.html" aria-label="Account"><i class="fa-regular fa-user"></i></a>
+
+            <div class="lang-switch">
+                <i class="fa-solid fa-globe" style="font-size: 12px; color: var(--accent);"></i>
+                <button type="button" class="lang-btn active" onclick="setLang('en', this)">EN</button>
+                <span style="color: #cccccc;">|</span>
+                <button type="button" class="lang-btn" onclick="setLang('km', this)">ខ្មែរ</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Hero -->
+    <header class="contact-hero">
+        <div class="contact-hero-inner">
+            <span class="contact-tag" data-en="Get In Touch" data-km="ទាក់ទងមកយើង">Get In Touch</span>
+            <h1 data-en="Contact KROMA" data-km="ទំនាក់ទំនង KROMA">Contact KROMA</h1>
+            <p data-en="Have a question about an order, sizing, or our collection? Reach out to our team using the details below or send us a message." data-km="មានសំណួរអំពីការបញ្ជាទិញ ទំហំ ឬផលិតផលរបស់យើង? ទាក់ទងក្រុមការងាររបស់យើងតាមរយៈព័ត៌មានខាងក្រោម ឬផ្ញើសារមកយើង។">
+                Have a question about an order, sizing, or our collection? Reach out to our team using the details below or send us a message.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Contact Content -->
+    <main class="contact-container">
+        <div class="section-header">
+            <h2 data-en="Company Information" data-km="ព័ត៌មានក្រុមហ៊ុន">Company Information</h2>
+        </div>
+
+        <div class="contact-grid">
+            <!-- Left: Company Info -->
+            <div class="info-card">
+                <h3 data-en="KROMA Store Details" data-km="ព័ត៌មានហាង KROMA">KROMA Store Details</h3>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="info-text">
+                        <h4 data-en="Address" data-km="អាសយដ្ឋាន">Address</h4>
+                        <p data-en="Phnom Penh, Cambodia" data-km="រាជធានីភ្នំពេញ កម្ពុជា">Phnom Penh, Cambodia</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div class="info-text">
+                        <h4 data-en="Phone" data-km="លេខទូរស័ព្ទ">Phone</h4>
+                        <p><a href="tel:+85512345678">+855 12 345 678</a></p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-regular fa-envelope"></i></div>
+                    <div class="info-text">
+                        <h4 data-en="Email" data-km="អ៊ីមែល">Email</h4>
+                        <p><a href="mailto:hello@kroma-store.com">hello@kroma-store.com</a></p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-regular fa-clock"></i></div>
+                    <div class="info-text">
+                        <h4 data-en="Business Hours" data-km="ម៉ោងធ្វើការ">Business Hours</h4>
+                        <p data-en="Monday – Sunday: 9:00 AM – 8:00 PM" data-km="ចន្ទ – អាទិត្យ: ម៉ោង ៩:០០ ព្រឹក – ៨:០០ យប់">Monday – Sunday: 9:00 AM – 8:00 PM</p>
+                    </div>
+                </div>
+
+                <div class="social-row">
+                    <a href="#telegram" class="social-btn" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#facebook" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#instagram" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#tiktok" class="social-btn" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <!-- Right: Contact Form -->
+            <div class="form-card">
+                <h3 data-en="Send Us a Message" data-km="ផ្ញើសារមកយើង">Send Us a Message</h3>
+
+                <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name" data-en="Full Name" data-km="ឈ្មោះពេញ">Full Name</label>
+                            <input type="text" id="name" required placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-en="Email Address" data-km="អ៊ីមែល">Email Address</label>
+                            <input type="email" id="email" required placeholder="you@example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject" data-en="Subject" data-km="ប្រធានបទ">Subject</label>
+                        <input type="text" id="subject" required placeholder="Order inquiry, sizing, feedback...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" data-en="Message" data-km="សារ">Message</label>
+                        <textarea id="message" required placeholder="How can we help you?"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span data-en="Send Message" data-km="ផ្ញើសារ">Send Message</span>
+                        <i class="fa-regular fa-paper-plane"></i>
+                    </button>
+
+                    <div class="form-success" id="formSuccess" data-en="Thank you! Your message has been received. We will reply shortly." data-km="សូមអរគុណ! យើងបានទទួលសាររបស់អ្នកហើយ។ យើងនឹងឆ្លើយតបវិញក្នុងពេលឆាប់ៗ។">
+                        Thank you! Your message has been received. We will reply shortly.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="logo.png" alt="KROMA Logo">
+                <p data-en="Everyday essentials, clean silhouettes, and versatile pieces designed for daily comfort and effortless style." data-km="សម្លៀកបំពាក់ប្រចាំថ្ងៃ រចនាបថសាមញ្ញ និងងាយស្រួលពាក់សម្រាប់ភាពស្រស់ស្អាតគ្រប់ពេល។">
+                    Everyday essentials, clean silhouettes, and versatile pieces designed for daily comfort and effortless style.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4 data-en="Categories" data-km="ប្រភេទទំនិញ">Categories</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html#tshirt-section" data-en="T-Shirts" data-km="អាវយឺត">T-Shirts</a></li>
+                    <li><a href="index.html#hoodie-section" data-en="Hoodies" data-km="អាវហ៊ូឌី">Hoodies</a></li>
+                    <li><a href="index.html#jacket-section" data-en="Jackets" data-km="អាវក្រៅ">Jackets</a></li>
+                    <li><a href="index.html#pants-section" data-en="Pants & Shorts" data-km="ខោជើងវែង និងខោខ្លី">Pants & Shorts</a></li>
+                    <li><a href="index.html#accessories-section" data-en="Accessories & Shoes" data-km="គ្រឿងបន្ថែម និងស្បែកជើង">Accessories & Shoes</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 data-en="Quick Links" data-km="តំណភ្ជាប់រហ័ស">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html" data-en="Home" data-km="ទំព័រដើម">Home</a></li>
+                    <li><a href="index.html#shop" data-en="Shop All" data-km="ទំនិញទាំងអស់">Shop All</a></li>
+                    <li><a href="about.html" data-en="About Us" data-km="អំពីយើង">About Us</a></li>
+                    <li><a href="contact.html" data-en="Contact Us" data-km="ទំនាក់ទំនងយើង">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col footer-contact">
+                <h4 data-en="Contact" data-km="ទំនាក់ទំនង">Contact</h4>
+                <p><i class="fa-solid fa-location-dot"></i> <span data-en="Phnom Penh, Cambodia" data-km="រាជធានីភ្នំពេញ កម្ពុជា">Phnom Penh, Cambodia</span></p>
+                <p><i class="fa-solid fa-phone"></i> <span>+855 12 345 678</span></p>
+                <p><i class="fa-regular fa-envelope"></i> <span>hello@kroma-store.com</span></p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span data-en="© 2026 KROMA. All rights reserved." data-km="© 2026 KROMA. រក្សាសិទ្ធិគ្រប់យ៉ាង។">© 2026 KROMA. All rights reserved.</span>
+            <a href="#" class="back-top" data-en="Back to Top ↑" data-km="ទៅកាន់ផ្នែកខាងលើ ↑">Back to Top ↑</a>
+        </div>
+    </footer>
+
+    <script>
+        // --- Shop Dropdown Menu ---
+        const shopDropdown = document.getElementById('shopDropdown');
+        function toggleShopMenu(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            shopDropdown.classList.toggle('open');
+        }
+        function closeShopMenu() {
+            shopDropdown.classList.remove('open');
+        }
+        document.addEventListener('click', (e) => {
+            if (!shopDropdown.contains(e.target)) {
+                closeShopMenu();
+            }
+        });
+
+        // --- Language Switcher with localStorage ---
+        function setLang(lang, btn) {
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            if (btn) {
+                btn.classList.add('active');
+            } else {
+                const target = document.querySelector(`.lang-btn[onclick*="'${lang}'"]`);
+                if (target) target.classList.add('active');
+            }
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.textContent = el.getAttribute('data-' + lang);
+            });
+            document.documentElement.lang = lang;
+            localStorage.setItem('kroma_lang', lang);
+        }
+
+        // --- Contact Form Submit ---
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            document.getElementById('formSuccess').style.display = 'block';
+            e.target.reset();
+        }
+
+        // --- Restore Language on Load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('kroma_lang') || 'en';
+            setLang(savedLang);
+        });
+    </script>
+</body>
+</html>

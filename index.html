@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KROMA</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+
+    <!-- Google Font: Kantumruy Pro (Supports both English & Khmer) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <style>
+        :root {
+            --accent: #c85a32;
+            --accent-hover: #a84623;
+            --accent-soft: #fdf6f3;
+            --ink: #222222;
+            --muted: #666666;
+            --border: #e6e3df;
+            --bg: #faf9f7;
+            --surface: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Kantumruy Pro', sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+        }
+
+        /* Sticky Navigation */
+        .menu {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 8px 30px;
+            display: flex;
+            align-items: center;
+            height: 56px;
+        }
+        .logo-link {
+            display: inline-flex;
+            align-items: center;
+            margin-left: 100px;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        .logo-link:hover {
+            opacity: 0.85;
+            transform: scale(1.02);
+        }
+        .logo-left {
+            height: 34px;
+            width: auto;
+            display: block;
+        }
+        .nav-links {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        .menu a {
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+        .menu a:hover {
+            color: var(--accent);
+        }
+
+        /* Shop Dropdown Menu */
+        .nav-dropdown {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            height: 56px;
+        }
+        .dropdown-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .dropdown-trigger i {
+            font-size: 9px;
+            transition: transform 0.2s;
+        }
+        .nav-dropdown:hover .dropdown-trigger i,
+        .nav-dropdown.open .dropdown-trigger i {
+            transform: rotate(180deg);
+            color: var(--accent);
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 56px;
+            left: 50%;
+            transform: translateX(-50%);
+            min-width: 195px;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-top: 2px solid var(--accent);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+            padding: 6px 0;
+            z-index: 1100;
+        }
+        .nav-dropdown:hover .dropdown-menu,
+        .nav-dropdown.open .dropdown-menu {
+            display: block;
+            animation: fade 0.18s ease;
+        }
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 16px;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--ink);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            transition: background-color 0.15s, color 0.15s;
+        }
+        .dropdown-menu a:hover {
+            background-color: var(--accent-soft);
+            color: var(--accent);
+        }
+        .dropdown-divider {
+            height: 1px;
+            background-color: var(--border);
+            margin: 4px 0;
+        }
+
+        .nav-icons {
+            margin-left: auto;
+            margin-right: 100px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .nav-icons a {
+            font-size: 14px;
+            color: var(--ink);
+            transition: color 0.2s;
+            position: relative;
+        }
+        .nav-icons a:hover,
+        .nav-icons a.active-icon {
+            color: var(--accent);
+        }
+
+        /* Cart Badge Number */
+        .cart-count {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background-color: var(--accent);
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: 600;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Language Switcher */
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-left: 1px solid var(--border);
+            padding-left: 14px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .lang-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            color: #888888;
+            transition: color 0.2s;
+        }
+        .lang-btn.active {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .lang-btn:hover {
+            color: var(--accent);
+        }
+
+        /* Expandable Search Bar Below Header */
+        .search-bar-wrap {
+            display: none;
+            position: sticky;
+            top: 56px;
+            z-index: 990;
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+        .search-bar-wrap.open {
+            display: block;
+            animation: fade 0.18s ease;
+        }
+        .search-bar-inner {
+            max-width: 680px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid var(--border);
+            background-color: var(--bg);
+            padding: 0 12px;
+            height: 40px;
+            transition: border-color 0.2s;
+        }
+        .search-bar-inner:focus-within {
+            border-color: var(--accent);
+            background-color: var(--surface);
+        }
+        .search-bar-inner i {
+            color: var(--accent);
+            font-size: 13px;
+        }
+        .search-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 13px;
+            color: var(--ink);
+        }
+        .search-clear-btn {
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 13px;
+            cursor: pointer;
+            padding: 4px;
+            display: none;
+        }
+        .search-clear-btn.visible {
+            display: inline-flex;
+        }
+        .search-clear-btn:hover {
+            color: var(--accent);
+        }
+        .search-status {
+            max-width: 680px;
+            margin: 6px auto 0;
+            font-size: 11px;
+            color: var(--muted);
+            display: none;
+        }
+        .search-status.visible {
+            display: block;
+        }
+        .no-results-box {
+            display: none;
+            text-align: center;
+            padding: 48px 20px;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 14px;
+        }
+        .no-results-box.visible {
+            display: block;
+        }
+
+        /* Compact Poster Banner Slider (Clean Neutral Styling) */
+        .slider {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            background-color: #f3f3f3;
+            scroll-margin-top: 56px;
+        }
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+        .slide.active {
+            display: block;
+            animation: fade 0.4s ease;
+        }
+        @keyframes fade {
+            from { opacity: 0.5; }
+            to { opacity: 1; }
+        }
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Prev / Next Buttons */
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #222222;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+        .prev:hover, .next:hover {
+            background-color: #ffffff;
+        }
+        .prev { left: 20px; }
+        .next { right: 20px; }
+
+        /* Dots */
+        .dots {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+        }
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.55);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .dot.active {
+            background-color: #ffffff;
+        }
+
+        /* Category Icons Bar Below Slide */
+        .category-bar {
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 32px;
+        }
+        .category-item {
+            text-decoration: none;
+            color: var(--ink);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: color 0.2s, transform 0.2s;
+        }
+        .category-item i {
+            font-size: 20px;
+            color: var(--accent);
+            background-color: var(--accent-soft);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .category-item span {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        .category-item:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+        .category-item:hover i {
+            background-color: var(--accent);
+            color: #ffffff;
+        }
+
+        /* Shop Container & Grouped Product Rows */
+        .shop-container {
+            max-width: 1220px;
+            margin: 36px auto 50px;
+            padding: 0 30px;
+        }
+        .category-section {
+            margin-bottom: 50px;
+            scroll-margin-top: 76px;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent-soft);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .section-header h2 {
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--ink);
+            border-left: 3px solid var(--accent);
+            padding-left: 10px;
+        }
+        .item-count {
+            font-size: 12px;
+            color: var(--accent);
+            background-color: var(--accent-soft);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-weight: 500;
+        }
+
+        /* 5-Column Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+        @media (max-width: 1024px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        @media (max-width: 640px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .product-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-3px);
+            border-color: #e2bfb0;
+            box-shadow: 0 8px 20px rgba(200, 90, 50, 0.08);
+        }
+        .product-img {
+            width: 100%;
+            height: 220px;
+            background-color: var(--accent-soft);
+            overflow: hidden;
+            position: relative;
+        }
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover .product-img img {
+            transform: scale(1.04);
+        }
+        .discount-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background-color: var(--accent);
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: 600;
+            padding: 3px 7px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+        .product-info {
+            padding: 12px;
+        }
+        .product-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+        .product-price {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        .product-price .old-price {
+            text-decoration: line-through;
+            color: #999999;
+            font-weight: 400;
+            margin-right: 6px;
+        }
+        .add-btn {
+            width: 100%;
+            padding: 7px;
+            background-color: var(--ink);
+            color: #ffffff;
+            border: none;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .add-btn:hover {
+            background-color: var(--accent);
+        }
+
+        /* ================= FOOTER ================= */
+        .site-footer {
+            background-color: var(--surface);
+            border-top: 2px solid var(--accent-soft);
+            padding: 44px 30px 24px;
+            color: var(--muted);
+        }
+        .footer-inner {
+            max-width: 1220px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 32px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+        }
+        @media (max-width: 900px) {
+            .footer-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 560px) {
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+        .footer-brand img {
+            height: 32px;
+            width: auto;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .footer-brand p {
+            font-size: 12px;
+            line-height: 1.65;
+            color: var(--muted);
+            max-width: 280px;
+        }
+        .footer-col h4 {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--ink);
+            border-left: 2.5px solid var(--accent);
+            padding-left: 8px;
+            margin-bottom: 14px;
+        }
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .footer-links a {
+            text-decoration: none;
+            font-size: 12px;
+            color: var(--muted);
+            transition: color 0.2s;
+        }
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        .footer-contact p {
+            font-size: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer-contact i {
+            color: var(--accent);
+            width: 14px;
+        }
+        .social-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .social-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--accent-soft);
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 13px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .social-btn:hover {
+            background-color: var(--accent);
+            color: #ffffff;
+        }
+        .footer-bottom {
+            max-width: 1220px;
+            margin: 18px auto 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 11px;
+            color: #888888;
+        }
+        .back-top {
+            text-decoration: none;
+            color: var(--accent);
+            font-weight: 500;
+        }
+        .back-top:hover {
+            text-decoration: underline;
+        }
+
+        /* ================= PRODUCT QUICK-VIEW MODAL ================= */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.open {
+            display: flex;
+            animation: fade 0.2s ease;
+        }
+        .modal-box {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            max-width: 680px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+        }
+        @media (max-width: 640px) {
+            .modal-box {
+                grid-template-columns: 1fr;
+            }
+        }
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--border);
+            background-color: var(--surface);
+            color: var(--ink);
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .modal-close:hover {
+            background-color: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+        .modal-img {
+            background-color: var(--accent-soft);
+            height: 360px;
+        }
+        @media (max-width: 640px) {
+            .modal-img {
+                height: 240px;
+            }
+        }
+        .modal-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .modal-details {
+            padding: 26px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .modal-category {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+        .modal-price {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+        .option-label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--muted);
+            margin-bottom: 8px;
+            display: block;
+        }
+        .size-options, .color-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .size-btn {
+            min-width: 40px;
+            height: 34px;
+            padding: 0 10px;
+            border: 1px solid var(--border);
+            background-color: var(--surface);
+            color: var(--ink);
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .size-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .size-btn.selected {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+        .color-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 32px;
+            padding: 0 10px;
+            border: 1px solid var(--border);
+            background-color: var(--surface);
+            color: var(--ink);
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .color-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .color-btn.selected {
+            border-color: var(--accent);
+            background-color: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .color-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            flex-shrink: 0;
+        }
+        .qty-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .qty-box {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--border);
+        }
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: none;
+            font-size: 14px;
+            cursor: pointer;
+            color: var(--ink);
+        }
+        .qty-btn:hover {
+            background-color: var(--accent-soft);
+            color: var(--accent);
+        }
+        .qty-value {
+            min-width: 32px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .modal-add-btn {
+            width: 100%;
+            padding: 11px;
+            background-color: var(--accent);
+            color: #ffffff;
+            border: none;
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .modal-add-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Simple Toast Confirmation */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: var(--ink);
+            color: #ffffff;
+            padding: 10px 16px;
+            font-size: 12px;
+            border-left: 3px solid var(--accent);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity 0.25s, transform 0.25s;
+            z-index: 3000;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav class="menu">
+        <a href="index.html" class="logo-link" aria-label="KROMA Home" onclick="scrollToTop(event)">
+            <img src="logo.png" class="logo-left" alt="KROMA Logo">
+        </a>
+        
+        <div class="nav-links">
+            <a href="index.html" data-en="Home" data-km="ទំព័រដើម">Home</a>
+
+            <div class="nav-dropdown" id="shopDropdown">
+                <a href="#shop" class="dropdown-trigger" onclick="toggleShopMenu(event)">
+                    <span data-en="Shop" data-km="ហាងទំនិញ">Shop</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="#tshirt-section" onclick="closeShopMenu()" data-en="T-Shirts" data-km="អាវយឺត">T-Shirts</a>
+                    <a href="#hoodie-section" onclick="closeShopMenu()" data-en="Hoodies" data-km="អាវហ៊ូឌី">Hoodies</a>
+                    <a href="#jacket-section" onclick="closeShopMenu()" data-en="Jackets" data-km="អាវក្រៅ">Jackets</a>
+                    <a href="#pants-section" onclick="closeShopMenu()" data-en="Pants & Shorts" data-km="ខោជើងវែង និងខោខ្លី">Pants & Shorts</a>
+                    <a href="#accessories-section" onclick="closeShopMenu()" data-en="Accessories & Shoes" data-km="គ្រឿងបន្ថែម និងស្បែកជើង">Accessories & Shoes</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#shop" onclick="closeShopMenu()" data-en="All Products" data-km="ទំនិញទាំងអស់">All Products</a>
+                </div>
+            </div>
+
+            <a href="about.html" data-en="About" data-km="អំពីយើង">About</a>
+            <a href="contact.html" data-en="Contact" data-km="ទំនាក់ទំនង">Contact</a>
+        </div>
+
+        <div class="nav-icons">
+            <a href="#search" id="searchToggleBtn" aria-label="Search" onclick="toggleSearchBar(event)">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+            <a href="#cart" aria-label="Shop Bag">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+            <a href="#login" aria-label="Login"><i class="fa-regular fa-user"></i></a>
+
+            <!-- Khmer / English Language Switcher -->
+            <div class="lang-switch">
+                <i class="fa-solid fa-globe" style="font-size: 12px; color: var(--accent);"></i>
+                <button type="button" class="lang-btn active" onclick="setLang('en', this)">EN</button>
+                <span style="color: #cccccc;">|</span>
+                <button type="button" class="lang-btn" onclick="setLang('km', this)">ខ្មែរ</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Bar Box -->
+    <div class="search-bar-wrap" id="searchBarWrap">
+        <div class="search-bar-inner">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+                type="text"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search products (e.g. Hoodie, KROMA Tee, Shoes)..."
+                data-placeholder-en="Search products (e.g. Hoodie, KROMA Tee, Shoes)..."
+                data-placeholder-km="ស្វែងរកទំនិញ (ឧ. អាវយឺត, អាវហ៊ូឌី, ស្បែកជើង)..."
+                oninput="filterProducts()"
+            />
+            <button type="button" class="search-clear-btn" id="searchClearBtn" onclick="clearSearch()" aria-label="Clear search">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="search-status" id="searchStatus"></div>
+    </div>
+
+    <!-- 4-Slide Poster Banner -->
+    <section class="slider" id="home">
+        <div class="slide active">
+            <a href="#shop"><img src="kroma.png" alt="Poster Banner 1"></a>
+        </div>
+        <div class="slide">
+            <a href="#shop"><img src="banner2.jpg" alt="Poster Banner 2"></a>
+        </div>
+        <div class="slide">
+            <a href="#shop"><img src="banner3.jpg" alt="Poster Banner 3"></a>
+        </div>
+        <div class="slide">
+            <a href="#shop"><img src="banner4.jpg" alt="Poster Banner 4"></a>
+        </div>
+
+        <button class="prev" onclick="changeSlide(-1)" aria-label="Previous Slide">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button class="next" onclick="changeSlide(1)" aria-label="Next Slide">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div class="dots">
+            <span class="dot active" onclick="goToSlide(0)"></span>
+            <span class="dot" onclick="goToSlide(1)"></span>
+            <span class="dot" onclick="goToSlide(2)"></span>
+            <span class="dot" onclick="goToSlide(3)"></span>
+        </div>
+    </section>
+
+    <!-- Category Icons Row Below Slide -->
+    <section class="category-bar" aria-label="Clothing Categories">
+        <a href="#tshirt-section" class="category-item">
+            <i class="fa-solid fa-shirt"></i>
+            <span data-en="T-Shirt" data-km="អាវយឺត">T-Shirt</span>
+        </a>
+
+        <a href="#hoodie-section" class="category-item">
+            <i class="fa-solid fa-vest"></i>
+            <span data-en="Hoodie" data-km="អាវហ៊ូឌី">Hoodie</span>
+        </a>
+
+        <a href="#jacket-section" class="category-item">
+            <i class="fa-solid fa-user-tie"></i>
+            <span data-en="Jacket" data-km="អាវក្រៅ">Jacket</span>
+        </a>
+
+        <a href="#pants-section" class="category-item">
+            <i class="fa-solid fa-person"></i>
+            <span data-en="Pants" data-km="ខោជើងវែង">Pants</span>
+        </a>
+
+        <a href="#pants-section" class="category-item">
+            <i class="fa-solid fa-person-running"></i>
+            <span data-en="Shorts" data-km="ខោខ្លី">Shorts</span>
+        </a>
+
+        <a href="#accessories-section" class="category-item">
+            <i class="fa-solid fa-hat-cowboy"></i>
+            <span data-en="Hat" data-km="មួក">Hat</span>
+        </a>
+
+        <a href="#accessories-section" class="category-item">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span data-en="Bag" data-km="កាបូប">Bag</span>
+        </a>
+
+        <a href="#accessories-section" class="category-item">
+            <i class="fa-solid fa-glasses"></i>
+            <span data-en="Glasses" data-km="វ៉ែនតា">Glasses</span>
+        </a>
+
+        <a href="#accessories-section" class="category-item">
+            <i class="fa-regular fa-clock"></i>
+            <span data-en="Watch" data-km="នាឡិកា">Watch</span>
+        </a>
+
+        <a href="#accessories-section" class="category-item">
+            <i class="fa-solid fa-socks"></i>
+            <span data-en="Socks" data-km="ស្រោមជើង">Socks</span>
+        </a>
+
+        <a href="#accessories-section" class="category-item">
+            <i class="fa-solid fa-shoe-prints"></i>
+            <span data-en="Shoes" data-km="ស្បែកជើង">Shoes</span>
+        </a>
+    </section>
+
+    <!-- Shop Grouped by Type -->
+    <main class="shop-container" id="shop">
+
+        <div class="no-results-box" id="noResultsBox" data-en="No matching products found." data-km="មិនមានទំនិញដែលត្រូវនឹងការស្វែងរកទេ។">
+            No matching products found.
+        </div>
+
+        <!-- ================= 1. T-SHIRTS (10 ITEMS) ================= -->
+        <section class="category-section" id="tshirt-section">
+            <div class="section-header">
+                <h2 data-en="T-Shirts" data-km="អាវយឺត">T-Shirts</h2>
+                <span class="item-count" data-en="10 Items" data-km="១០ ម៉ូត">10 Items</span>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img"><img src="tshirt1.jpg" alt="Classic White Tee"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Classic White Tee" data-km="អាវយឺតពណ៌ស">Classic White Tee</h3>
+                        <p class="product-price">$14.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="tshirt2.jpg" alt="Oversized Black Tee"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Oversized Black Tee" data-km="អាវយឺតរលុងពណ៌ខ្មៅ">Oversized Black Tee</h3>
+                        <p class="product-price">$16.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <span class="discount-badge" data-en="Discount" data-km="បញ្ចុះតម្លៃ">Discount</span>
+                        <img src="tshirt3.jpg" alt="KROMA Logo Tee">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="KROMA Logo Tee" data-km="អាវយឺតឡូហ្គោ KROMA">KROMA Logo Tee</h3>
+                        <p class="product-price"><span class="old-price">$18.00</span>$13.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="tshirt4.jpg" alt="Heavy Cotton Beige"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Heavy Cotton Beige" data-km="អាវយឺតពណ៌ពងមាន់">Heavy Cotton Beige</h3>
+                        <p class="product-price">$16.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="tshirt5.jpg" alt="Striped Relaxed Tee"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Striped Relaxed Tee" data-km="អាវយឺតឆ្នូត">Striped Relaxed Tee</h3>
+                        <p class="product-price">$17.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="tshirt6.jpg" alt="Olive Minimal Tee"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Olive Minimal Tee" data-km="អាវយឺតពណ៌បៃតងចាស់">Olive Minimal Tee</h3>
+                        <p class="product-price">$15.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="tshirt7.jpg" alt="Charcoal Grey Tee"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Charcoal Grey Tee" data-km="អាវយឺតពណ៌ប្រផេះចាស់">Charcoal Grey Tee</h3>
+                        <p class="product-price">$15.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <span class="discount-badge" data-en="Discount" data-km="បញ្ចុះតម្លៃ">Discount</span>
+                        <img src="tshirt8.jpg" alt="Pocket Studio Tee">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Pocket Studio Tee" data-km="អាវយឺតមានហោប៉ៅ">Pocket Studio Tee</h3>
+                        <p class="product-price"><span class="old-price">$19.00</span>$14.50</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="tshirt9.jpg" alt="Navy Everyday Tee"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Navy Everyday Tee" data-km="អាវយឺតពណ៌ខៀវចាស់">Navy Everyday Tee</h3>
+                        <p class="product-price">$15.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="tshirt10.jpg" alt="Boxy Crewneck Tee"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Boxy Crewneck Tee" data-km="អាវយឺតកមូលទម្រង់ធំ">Boxy Crewneck Tee</h3>
+                        <p class="product-price">$17.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 2. HOODIES (10 ITEMS) ================= -->
+        <section class="category-section" id="hoodie-section">
+            <div class="section-header">
+                <h2 data-en="Hoodies" data-km="អាវហ៊ូឌី">Hoodies</h2>
+                <span class="item-count" data-en="10 Items" data-km="១០ ម៉ូត">10 Items</span>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img"><img src="hoodie1.jpg" alt="Essential Hoodie"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Essential Hoodie" data-km="អាវហ៊ូឌីសាមញ្ញ">Essential Hoodie</h3>
+                        <p class="product-price">$30.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="hoodie2.jpg" alt="Zip-Up Hoodie"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Zip-Up Hoodie" data-km="អាវហ៊ូឌីរ៉ូត">Zip-Up Hoodie</h3>
+                        <p class="product-price">$34.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="hoodie3.jpg" alt="Boxy Grey Hoodie"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Boxy Grey Hoodie" data-km="អាវហ៊ូឌីពណ៌ប្រផេះ">Boxy Grey Hoodie</h3>
+                        <p class="product-price">$32.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="hoodie4.jpg" alt="KROMA Studio Hoodie"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="KROMA Studio Hoodie" data-km="អាវហ៊ូឌី KROMA">KROMA Studio Hoodie</h3>
+                        <p class="product-price">$35.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <span class="discount-badge" data-en="Discount" data-km="បញ្ចុះតម្លៃ">Discount</span>
+                        <img src="hoodie5.jpg" alt="Fleece Black Hoodie">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Fleece Black Hoodie" data-km="អាវហ៊ូឌីកំញ៉ាំពណ៌ខ្មៅ">Fleece Black Hoodie</h3>
+                        <p class="product-price"><span class="old-price">$36.00</span>$28.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="hoodie6.jpg" alt="Cream Oversized Hoodie"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Cream Oversized Hoodie" data-km="អាវហ៊ូឌីពណ៌ក្រែម">Cream Oversized Hoodie</h3>
+                        <p class="product-price">$33.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="hoodie7.jpg" alt="Washed Brown Hoodie"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Washed Brown Hoodie" data-km="អាវហ៊ូឌីពណ៌ត្នោត">Washed Brown Hoodie</h3>
+                        <p class="product-price">$34.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="hoodie8.jpg" alt="Minimalist White Hoodie"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Minimalist White Hoodie" data-km="អាវហ៊ូឌីពណ៌ស">Minimalist White Hoodie</h3>
+                        <p class="product-price">$31.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="hoodie9.jpg" alt="Double-Layer Hoodie"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Double-Layer Hoodie" data-km="អាវហ៊ូឌីក្រាស់ពីរជាន់">Double-Layer Hoodie</h3>
+                        <p class="product-price">$39.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="hoodie10.jpg" alt="Relaxed Zip Hoodie"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Relaxed Zip Hoodie" data-km="អាវហ៊ូឌីរ៉ូតទម្រង់ធំ">Relaxed Zip Hoodie</h3>
+                        <p class="product-price">$35.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 3. JACKETS (10 ITEMS) ================= -->
+        <section class="category-section" id="jacket-section">
+            <div class="section-header">
+                <h2 data-en="Jackets" data-km="អាវក្រៅ">Jackets</h2>
+                <span class="item-count" data-en="10 Items" data-km="១០ ម៉ូត">10 Items</span>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img"><img src="jacket1.jpg" alt="Coach Jacket"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Coach Jacket" data-km="អាវក្រៅ Coach">Coach Jacket</h3>
+                        <p class="product-price">$38.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="jacket2.jpg" alt="Denim Jacket"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Denim Jacket" data-km="អាវក្រៅខូវប៊យ">Denim Jacket</h3>
+                        <p class="product-price">$42.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <span class="discount-badge" data-en="Discount" data-km="បញ្ចុះតម្លៃ">Discount</span>
+                        <img src="jacket3.jpg" alt="Light Windbreaker">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Light Windbreaker" data-km="អាវក្រៅការពារខ្យល់">Light Windbreaker</h3>
+                        <p class="product-price"><span class="old-price">$40.00</span>$31.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="jacket4.jpg" alt="Workwear Jacket"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Workwear Jacket" data-km="អាវក្រៅ Workwear">Workwear Jacket</h3>
+                        <p class="product-price">$44.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="jacket5.jpg" alt="Bomber Jacket"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Bomber Jacket" data-km="អាវក្រៅ Bomber">Bomber Jacket</h3>
+                        <p class="product-price">$45.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="jacket6.jpg" alt="Overshirt Jacket"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Overshirt Jacket" data-km="អាវក្រៅសាច់ក្រណាត់">Overshirt Jacket</h3>
+                        <p class="product-price">$36.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="jacket7.jpg" alt="Cropped Zip Jacket"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Cropped Zip Jacket" data-km="អាវក្រៅរ៉ូតខ្លី">Cropped Zip Jacket</h3>
+                        <p class="product-price">$39.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="jacket8.jpg" alt="Utility Field Jacket"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Utility Field Jacket" data-km="អាវក្រៅហោប៉ៅច្រើន">Utility Field Jacket</h3>
+                        <p class="product-price">$46.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="jacket9.jpg" alt="Varsity Studio Jacket"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Varsity Studio Jacket" data-km="អាវក្រៅ Varsity">Varsity Studio Jacket</h3>
+                        <p class="product-price">$48.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="jacket10.jpg" alt="KROMA Edition Jacket"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="KROMA Edition Jacket" data-km="អាវក្រៅ KROMA">KROMA Edition Jacket</h3>
+                        <p class="product-price">$49.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 4. PANTS & SHORTS (10 ITEMS) ================= -->
+        <section class="category-section" id="pants-section">
+            <div class="section-header">
+                <h2 data-en="Pants & Shorts" data-km="ខោជើងវែង និងខោខ្លី">Pants & Shorts</h2>
+                <span class="item-count" data-en="10 Items" data-km="១០ ម៉ូត">10 Items</span>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img"><img src="pants1.jpg" alt="Wide-Leg Pants"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Wide-Leg Pants" data-km="ខោជើងធំ">Wide-Leg Pants</h3>
+                        <p class="product-price">$26.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="pants2.jpg" alt="Cargo Pants"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Cargo Pants" data-km="ខោហោប៉ៅច្រើន">Cargo Pants</h3>
+                        <p class="product-price">$29.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="pants3.jpg" alt="Straight Chino Pants"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Straight Chino Pants" data-km="ខោជើងត្រង់">Straight Chino Pants</h3>
+                        <p class="product-price">$25.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="pants4.jpg" alt="Relaxed Sweatpants"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Relaxed Sweatpants" data-km="ខោជើងវែងយឺត">Relaxed Sweatpants</h3>
+                        <p class="product-price">$24.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="pants5.jpg" alt="Pleated Dress Pants"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Pleated Dress Pants" data-km="ខោជើងវែងសមរម្យ">Pleated Dress Pants</h3>
+                        <p class="product-price">$30.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="shorts1.jpg" alt="Cotton Shorts"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Cotton Shorts" data-km="ខោខ្លីកប្បាស">Cotton Shorts</h3>
+                        <p class="product-price">$18.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="shorts2.jpg" alt="Linen Shorts"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Linen Shorts" data-km="ខោខ្លីក្រណាត់លីនីន">Linen Shorts</h3>
+                        <p class="product-price">$20.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <span class="discount-badge" data-en="Discount" data-km="បញ្ចុះតម្លៃ">Discount</span>
+                        <img src="shorts3.jpg" alt="Cargo Shorts">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Cargo Shorts" data-km="ខោខ្លីហោប៉ៅច្រើន">Cargo Shorts</h3>
+                        <p class="product-price"><span class="old-price">$22.00</span>$16.50</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="shorts4.jpg" alt="Sweat Shorts"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Sweat Shorts" data-km="ខោខ្លីសាច់យឺត">Sweat Shorts</h3>
+                        <p class="product-price">$17.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img"><img src="shorts5.jpg" alt="Denim Shorts"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Denim Shorts" data-km="ខោខ្លីខូវប៊យ">Denim Shorts</h3>
+                        <p class="product-price">$21.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 5. ACCESSORIES & SHOES (15 ITEMS) ================= -->
+        <section class="category-section" id="accessories-section">
+            <div class="section-header">
+                <h2 data-en="Accessories & Shoes" data-km="គ្រឿងបន្ថែម និងស្បែកជើង">Accessories & Shoes</h2>
+                <span class="item-count" data-en="15 Items" data-km="១៥ ម៉ូត">15 Items</span>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card" data-size-type="onesize">
+                    <div class="product-img"><img src="hat1.jpg" alt="KROMA Cotton Cap"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="KROMA Cotton Cap" data-km="មួកកប្បាស KROMA">KROMA Cotton Cap</h3>
+                        <p class="product-price">$10.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-size-type="onesize">
+                    <div class="product-img"><img src="hat2.jpg" alt="Bucket Hat"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Bucket Hat" data-km="មួក Bucket">Bucket Hat</h3>
+                        <p class="product-price">$12.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-size-type="onesize">
+                    <div class="product-img"><img src="bag1.jpg" alt="Canvas Tote Bag"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Canvas Tote Bag" data-km="កាបូបស្ពាយកប្បាស">Canvas Tote Bag</h3>
+                        <p class="product-price">$12.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-size-type="onesize">
+                    <div class="product-img"><img src="bag2.jpg" alt="Crossbody Sling Bag"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Crossbody Sling Bag" data-km="កាបូបស្ពាយឆៀង">Crossbody Sling Bag</h3>
+                        <p class="product-price">$16.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-size-type="onesize">
+                    <div class="product-img"><img src="glasses1.jpg" alt="Classic Sunglasses"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Classic Sunglasses" data-km="វ៉ែនតាការពារកម្ដៅថ្ងៃ">Classic Sunglasses</h3>
+                        <p class="product-price">$15.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-size-type="onesize">
+                    <div class="product-img"><img src="watch1.jpg" alt="Minimalist Watch"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Minimalist Watch" data-km="នាឡិកាដៃសាមញ្ញ">Minimalist Watch</h3>
+                        <p class="product-price">$28.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-size-type="onesize">
+                    <div class="product-img"><img src="socks1.jpg" alt="Crew Socks 3-Pack"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Crew Socks 3-Pack" data-km="ស្រោមជើង ៣ គូ">Crew Socks 3-Pack</h3>
+                        <p class="product-price">$8.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-size-type="shoes">
+                    <div class="product-img"><img src="shoes1.jpg" alt="Canvas Sneakers"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Canvas Sneakers" data-km="ស្បែកជើងប៉ាតា">Canvas Sneakers</h3>
+                        <p class="product-price">$36.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-size-type="shoes">
+                    <div class="product-img">
+                        <span class="discount-badge" data-en="Discount" data-km="បញ្ចុះតម្លៃ">Discount</span>
+                        <img src="shoes2.jpg" alt="Slip-On Loafers">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Slip-On Loafers" data-km="ស្បែកជើងស៊ក">Slip-On Loafers</h3>
+                        <p class="product-price"><span class="old-price">$38.00</span>$29.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-size-type="shoes">
+                    <div class="product-img"><img src="shoes3.jpg" alt="Everyday Runner Shoes"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Everyday Runner Shoes" data-km="ស្បែកជើងរត់ប្រចាំថ្ងៃ">Everyday Runner Shoes</h3>
+                        <p class="product-price">$42.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-size-type="onesize">
+                    <div class="product-img"><img src="hat3.jpg" alt="Ribbed Knit Beanie"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Ribbed Knit Beanie" data-km="មួករោមចៀម">Ribbed Knit Beanie</h3>
+                        <p class="product-price">$11.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-size-type="onesize">
+                    <div class="product-img"><img src="belt1.jpg" alt="Minimal Leather Belt"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Minimal Leather Belt" data-km="ខ្សែក្រវាត់ស្បែក">Minimal Leather Belt</h3>
+                        <p class="product-price">$14.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-size-type="onesize">
+                    <div class="product-img"><img src="bag3.jpg" alt="Everyday Backpack"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Everyday Backpack" data-km="កាបូបស្ពាយក្រោយ">Everyday Backpack</h3>
+                        <p class="product-price">$27.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-size-type="shoes">
+                    <div class="product-img">
+                        <span class="discount-badge" data-en="Discount" data-km="បញ្ចុះតម្លៃ">Discount</span>
+                        <img src="shoes4.jpg" alt="Minimal Slide Sandals">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Minimal Slide Sandals" data-km="ស្បែកជើងផ្ទាត់">Minimal Slide Sandals</h3>
+                        <p class="product-price"><span class="old-price">$20.00</span>$15.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-size-type="onesize">
+                    <div class="product-img"><img src="ring1.jpg" alt="Silver Band Ring"></div>
+                    <div class="product-info">
+                        <h3 class="product-title" data-en="Silver Band Ring" data-km="ចិញ្ចៀនពណ៌ប្រាក់">Silver Band Ring</h3>
+                        <p class="product-price">$9.00</p>
+                        <button type="button" class="add-btn" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="logo.png" alt="KROMA Logo">
+                <p data-en="Everyday essentials, clean silhouettes, and versatile pieces designed for daily comfort and effortless style." data-km="សម្លៀកបំពាក់ប្រចាំថ្ងៃ រចនាបថសាមញ្ញ និងងាយស្រួលពាក់សម្រាប់ភាពស្រស់ស្អាតគ្រប់ពេល។">
+                    Everyday essentials, clean silhouettes, and versatile pieces designed for daily comfort and effortless style.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4 data-en="Categories" data-km="ប្រភេទទំនិញ">Categories</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html#tshirt-section" data-en="T-Shirts" data-km="អាវយឺត">T-Shirts</a></li>
+                    <li><a href="index.html#hoodie-section" data-en="Hoodies" data-km="អាវហ៊ូឌី">Hoodies</a></li>
+                    <li><a href="index.html#jacket-section" data-en="Jackets" data-km="អាវក្រៅ">Jackets</a></li>
+                    <li><a href="index.html#pants-section" data-en="Pants & Shorts" data-km="ខោជើងវែង និងខោខ្លី">Pants & Shorts</a></li>
+                    <li><a href="index.html#accessories-section" data-en="Accessories & Shoes" data-km="គ្រឿងបន្ថែម និងស្បែកជើង">Accessories & Shoes</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 data-en="Quick Links" data-km="តំណភ្ជាប់រហ័ស">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html" data-en="Home" data-km="ទំព័រដើម">Home</a></li>
+                    <li><a href="index.html#shop" data-en="Shop All" data-km="ទំនិញទាំងអស់">Shop All</a></li>
+                    <li><a href="about.html" data-en="About Us" data-km="អំពីយើង">About Us</a></li>
+                    <li><a href="#contact" data-en="Contact Us" data-km="ទំនាក់ទំនងយើង">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col footer-contact" id="contact">
+                <h4 data-en="Contact" data-km="ទំនាក់ទំនង">Contact</h4>
+                <p><i class="fa-solid fa-location-dot"></i> <span data-en="Phnom Penh, Cambodia" data-km="រាជធានីភ្នំពេញ កម្ពុជា">Phnom Penh, Cambodia</span></p>
+                <p><i class="fa-solid fa-phone"></i> <span>+855 12 345 678</span></p>
+                <p><i class="fa-regular fa-envelope"></i> <span>hello@kroma-store.com</span></p>
+                <div class="social-row">
+                    <a href="#telegram" class="social-btn" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#facebook" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#instagram" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#tiktok" class="social-btn" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span data-en="© 2026 KROMA. All rights reserved." data-km="© 2026 KROMA. រក្សាសិទ្ធិគ្រប់យ៉ាង។">© 2026 KROMA. All rights reserved.</span>
+            <a href="#home" class="back-top" onclick="scrollToTop(event)" data-en="Back to Top ↑" data-km="ទៅកាន់ផ្នែកខាងលើ ↑">Back to Top ↑</a>
+        </div>
+    </footer>
+
+    <!-- Product Quick-View Size & Color Modal -->
+    <div class="modal-overlay" id="productModal" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button type="button" class="modal-close" onclick="closeProductModal()" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="modal-img">
+                <img id="modalImg" src="" alt="Product Preview">
+            </div>
+
+            <div class="modal-details">
+                <div>
+                    <div class="modal-category" id="modalCategory">T-Shirts</div>
+                    <h3 class="modal-title" id="modalTitle">Classic White Tee</h3>
+                    <div class="modal-price" id="modalPrice">$14.00</div>
+                </div>
+
+                <div>
+                    <span class="option-label" data-en="Select Color" data-km="ជ្រើសរើសពណ៌">Select Color</span>
+                    <div class="color-options" id="modalColors"></div>
+                </div>
+
+                <div>
+                    <span class="option-label" data-en="Select Size" data-km="ជ្រើសរើសទំហំ">Select Size</span>
+                    <div class="size-options" id="modalSizes"></div>
+                </div>
+
+                <div>
+                    <span class="option-label" data-en="Quantity" data-km="ចំនួន">Quantity</span>
+                    <div class="qty-row">
+                        <div class="qty-box">
+                            <button type="button" class="qty-btn" onclick="changeQty(-1)">−</button>
+                            <span class="qty-value" id="modalQty">1</span>
+                            <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="modal-add-btn" onclick="confirmModalAdd()" data-en="Add to Bag" data-km="ដាក់ចូលកន្ត្រក">Add to Bag</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toastMsg"></div>
+
+    <script>
+        // --- Smooth Scroll to Top on Logo Click ---
+        function scrollToTop(e) {
+            if (e) e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- Shop Dropdown Menu (Hover + Touch/Click) ---
+        const shopDropdown = document.getElementById('shopDropdown');
+        function toggleShopMenu(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            shopDropdown.classList.toggle('open');
+        }
+        function closeShopMenu() {
+            shopDropdown.classList.remove('open');
+        }
+        document.addEventListener('click', (e) => {
+            if (!shopDropdown.contains(e.target)) {
+                closeShopMenu();
+            }
+        });
+
+        // --- Search Box Toggle & Live Filter ---
+        const searchBarWrap = document.getElementById('searchBarWrap');
+        const searchToggleBtn = document.getElementById('searchToggleBtn');
+        const searchInput = document.getElementById('searchInput');
+        const searchClearBtn = document.getElementById('searchClearBtn');
+        const searchStatus = document.getElementById('searchStatus');
+        const noResultsBox = document.getElementById('noResultsBox');
+
+        function toggleSearchBar(e) {
+            if (e) e.preventDefault();
+            const isOpen = searchBarWrap.classList.toggle('open');
+            searchToggleBtn.classList.toggle('active-icon', isOpen);
+            if (isOpen) {
+                searchInput.focus();
+            } else {
+                clearSearch();
+            }
+        }
+
+        function clearSearch() {
+            searchInput.value = '';
+            filterProducts();
+            searchInput.focus();
+        }
+
+        function filterProducts() {
+            const query = searchInput.value.trim().toLowerCase();
+            searchClearBtn.classList.toggle('visible', query.length > 0);
+
+            let totalMatches = 0;
+
+            document.querySelectorAll('.category-section').forEach(section => {
+                const cards = section.querySelectorAll('.product-card');
+                let sectionMatches = 0;
+
+                cards.forEach(card => {
+                    const titleEl = card.querySelector('.product-title');
+                    const enTitle = (titleEl.getAttribute('data-en') || '').toLowerCase();
+                    const kmTitle = (titleEl.getAttribute('data-km') || '').toLowerCase();
+                    const visibleTitle = titleEl.textContent.toLowerCase();
+
+                    const isMatch = !query ||
+                        enTitle.includes(query) ||
+                        kmTitle.includes(query) ||
+                        visibleTitle.includes(query);
+
+                    card.style.display = isMatch ? '' : 'none';
+                    if (isMatch) {
+                        sectionMatches++;
+                        totalMatches++;
+                    }
+                });
+
+                const countBadge = section.querySelector('.item-count');
+                if (countBadge) {
+                    countBadge.textContent = currentLang === 'km'
+                        ? `${sectionMatches} ម៉ូត`
+                        : `${sectionMatches} ${sectionMatches === 1 ? 'Item' : 'Items'}`;
+                }
+
+                section.style.display = sectionMatches > 0 ? '' : 'none';
+            });
+
+            if (query.length > 0) {
+                searchStatus.textContent = currentLang === 'km'
+                    ? `រកឃើញទំនិញចំនួន ${totalMatches}`
+                    : `Showing ${totalMatches} matching ${totalMatches === 1 ? 'product' : 'products'}`;
+                searchStatus.classList.add('visible');
+                noResultsBox.classList.toggle('visible', totalMatches === 0);
+            } else {
+                searchStatus.classList.remove('visible');
+                noResultsBox.classList.remove('visible');
+            }
+        }
+
+        // --- Auto + Clickable Slider Logic ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const sliderEl = document.querySelector('.slider');
+        const autoDelay = 2500;
+        let autoSlideTimer;
+
+        function showSlide(index) {
+            if (index >= slides.length) currentSlide = 0;
+            else if (index < 0) currentSlide = slides.length - 1;
+            else currentSlide = index;
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function changeSlide(step) {
+            showSlide(currentSlide + step);
+            resetAutoSlide();
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+            resetAutoSlide();
+        }
+
+        function startAutoSlide() {
+            clearInterval(autoSlideTimer);
+            autoSlideTimer = setInterval(() => {
+                showSlide(currentSlide + 1);
+            }, autoDelay);
+        }
+
+        function resetAutoSlide() {
+            startAutoSlide();
+        }
+
+        sliderEl.addEventListener('mouseenter', () => clearInterval(autoSlideTimer));
+        sliderEl.addEventListener('mouseleave', startAutoSlide);
+        startAutoSlide();
+
+        // --- Language Switcher Logic ---
+        let currentLang = 'en';
+        function setLang(lang, btn) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.textContent = el.getAttribute('data-' + lang);
+            });
+
+            searchInput.placeholder = searchInput.getAttribute('data-placeholder-' + lang);
+            filterProducts();
+        }
+
+        // --- Color Swatch Map ---
+        const COLOR_HEX = {
+            Black: '#222222',
+            White: '#f7f7f7',
+            Beige: '#d8c3a5',
+            Olive: '#6b705c',
+            Grey: '#7a7d80',
+            Navy: '#1f365d',
+            Brown: '#6f4e37',
+            Cream: '#f3ead8',
+            Silver: '#c0c4c8'
+        };
+
+        // --- Product Quick-View Size & Color Modal ---
+        const modal = document.getElementById('productModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalCategory = document.getElementById('modalCategory');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalColors = document.getElementById('modalColors');
+        const modalSizes = document.getElementById('modalSizes');
+        const modalQtyEl = document.getElementById('modalQty');
+
+        let selectedColor = 'Black';
+        let selectedSize = 'M';
+        let modalQty = 1;
+
+        function openProductModalForCard(card) {
+            const imgSrc = card.querySelector('.product-img img').getAttribute('src');
+            const titleText = card.querySelector('.product-title').textContent;
+            const rawPriceText = card.querySelector('.product-price').textContent.trim();
+            const priceMatches = rawPriceText.match(/\$\d+(?:\.\d{2})?/g);
+            const newPriceText = priceMatches ? priceMatches[priceMatches.length - 1] : rawPriceText;
+            const sectionHeading = card.closest('.category-section').querySelector('h2').textContent;
+            const sizeType = card.getAttribute('data-size-type') || 'clothes';
+
+            modalImg.src = imgSrc;
+            modalImg.alt = titleText;
+            modalCategory.textContent = sectionHeading;
+            modalTitle.textContent = titleText;
+            modalPrice.textContent = newPriceText;
+
+            // Color choices
+            const customColors = card.getAttribute('data-colors');
+            const colors = customColors
+                ? customColors.split(',').map(c => c.trim()).filter(Boolean)
+                : ['Black', 'White', 'Beige', 'Olive'];
+
+            selectedColor = colors[0] || 'Black';
+            modalColors.innerHTML = '';
+            colors.forEach(col => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'color-btn' + (col === selectedColor ? ' selected' : '');
+                const dot = document.createElement('span');
+                dot.className = 'color-dot';
+                dot.style.backgroundColor = COLOR_HEX[col] || '#888888';
+                const label = document.createElement('span');
+                label.textContent = col;
+                btn.appendChild(dot);
+                btn.appendChild(label);
+                btn.onclick = () => {
+                    selectedColor = col;
+                    modalColors.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                };
+                modalColors.appendChild(btn);
+            });
+
+            // Size choices
+            let sizes = ['S', 'M', 'L', 'XL'];
+            if (sizeType === 'shoes') sizes = ['39', '40', '41', '42', '43'];
+            else if (sizeType === 'onesize') sizes = ['One Size'];
+
+            selectedSize = sizes.includes('M') ? 'M' : sizes[0];
+            modalSizes.innerHTML = '';
+            sizes.forEach(sz => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'size-btn' + (sz === selectedSize ? ' selected' : '');
+                btn.textContent = sz;
+                btn.onclick = () => {
+                    selectedSize = sz;
+                    modalSizes.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                };
+                modalSizes.appendChild(btn);
+            });
+
+            modalQty = 1;
+            modalQtyEl.textContent = modalQty;
+            modal.classList.add('open');
+        }
+
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('click', () => {
+                openProductModalForCard(card);
+            });
+        });
+
+        function changeQty(delta) {
+            modalQty = Math.max(1, modalQty + delta);
+            modalQtyEl.textContent = modalQty;
+        }
+
+        function closeProductModal() {
+            modal.classList.remove('open');
+        }
+
+        function closeModalOnBackdrop(e) {
+            if (e.target === modal) closeProductModal();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (modal.classList.contains('open')) {
+                    closeProductModal();
+                } else if (searchBarWrap.classList.contains('open')) {
+                    toggleSearchBar();
+                }
+            }
+        });
+
+        // --- Simple Cart Counter & Toast ---
+        let bagTotal = 0;
+        let toastTimer;
+
+        function showToast(text) {
+            const toast = document.getElementById('toastMsg');
+            toast.textContent = text;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+
+        function confirmModalAdd() {
+            bagTotal += modalQty;
+            document.getElementById('cartCount').textContent = bagTotal;
+            const title = modalTitle.textContent;
+            closeProductModal();
+            showToast(
+                currentLang === 'km'
+                    ? `បានដាក់ ${title} (${selectedSize}, ${selectedColor}) x${modalQty} ចូលកន្ត្រក`
+                    : `Added ${title} (${selectedSize}, ${selectedColor}) x${modalQty} to bag`
+            );
+        }
+    </script>
+</body>
+</html>
